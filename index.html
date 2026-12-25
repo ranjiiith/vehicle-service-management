@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Service Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Vehicle Service Management</h1>
+    <p>Book, track and bill every vehicle in your workshop.</p>
+  </header>
+
+  <main>
+    <section id="stats" aria-live="polite"></section>
+
+    <form id="form">
+      <h2 id="formTitle">New service booking</h2>
+      <label>Owner name<input id="owner" required></label>
+      <label>Phone (10 digits)<input id="phone" type="tel" pattern="[0-9]{10}" required></label>
+      <label>Vehicle number<input id="plate" placeholder="TN 31 AB 1234" required></label>
+      <label>Vehicle model<input id="model" placeholder="Honda Activa" required></label>
+      <label>Service type
+        <select id="service">
+          <option>General service</option>
+          <option>Oil change</option>
+          <option>Brake repair</option>
+          <option>Engine work</option>
+          <option>Water wash</option>
+        </select>
+      </label>
+      <label>Service date<input id="date" type="date" required></label>
+      <label>Cost (₹)<input id="cost" type="number" min="0" required></label>
+      <button type="submit" id="saveBtn">Save booking</button>
+      <button type="button" id="cancelBtn" hidden>Cancel edit</button>
+    </form>
+
+    <section class="records">
+      <h2>Service records</h2>
+      <div class="filters">
+        <input id="search" placeholder="Search name or vehicle number" aria-label="Search records">
+        <select id="filter" aria-label="Filter by status">
+          <option value="">All status</option>
+          <option>Pending</option>
+          <option>In progress</option>
+          <option>Completed</option>
+        </select>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
